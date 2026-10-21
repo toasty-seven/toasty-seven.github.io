@@ -89,6 +89,19 @@
     </div>
 </div>
 
+<section class="wavy-both" style="background-image:url(/gradient-bgs/gradient-13.webp);" id="gallery">
+    <div class="wrapper">
+        <div class="text-img games-feature">
+            <img src="/images/Icons/characters-img-2.webp">
+            <div class="games-feature__copy">
+                <p>I specialize in creating 3D models and hand painting them, etc.</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+
 
 <!-- contact section -->
 <section id="contact">
@@ -176,26 +189,32 @@
             title: 'Spirit Cafe',
             thumbnail: '/images/FoodCreatures/cafe-interior-conceptart.webp',
             logo: '/images/FoodCreatures/logo.webp',
-            summary: 'A cozy concept art installation for a whimsical cafe environment.',
-            description: 'A vibrant world-building concept project that showcases mood, lighting, and atmosphere through interior design and character-driven detail. This project explores playful shapes, warm palettes, and immersive storytelling through visual composition.',
+            summary: 'A cozy game featuring titular spirits in a whimsical cafe environment.',
+            description: 'As spirits transform into food creatures, help them on their quests while discovering new spirits, recipes, and friends in this third-person story adventure. I created character and environment art, including low-poly character designs.',
             photos: [
                 '/images/FoodCreatures/cafe-interior-conceptart.webp',
                 '/images/FoodCreatures/key_art_2 copy.webp',
-                '/images/FoodCreatures/splash-art-2.webp'
+                '/images/FoodCreatures/splash-art-2.webp',
+                '/images/FoodCreatures/screenshot-1.webp',
+                '/images/FoodCreatures/screenshot-2.webp',
+                '/images/FoodCreatures/gallery-1.webp'
             ],
-            programs: ['photoshop']
+            programs: ['photoshop','blender','unity']
         },
 
         {
             title: 'ROAM',
             thumbnail: '/images/ROAM/dino_roam_keyart_01.webp',
             logo: '/images/ROAM/title_text.webp',
-            summary: 'A dynamic game key art concept featuring a daring dinosaur chase.',
-            description: 'A fast-paced visual exploration for a game concept, focusing on action, creature design, and atmospheric motion. The project emphasizes dramatic color contrast and bold compositions to heighten excitement.',
+            summary: 'A serene walk through a pre-historic forest following a curious Sinosauropteryx prima',
+            description: 'Explore a lush Cretaceous forest from the perspective of a small dinosaur, taking in the sights and atmosphere of a prehistoric world. I created the game’s artwork and 3D models, bringing its curious protagonist and ancient surroundings to life.',
             photos: [
                 '/images/ROAM/roam_gallery_01.webp',
                 '/images/ROAM/roam_gallery_02.webp',
-                '/images/ROAM/roam_gallery_03.webp'
+                '/images/ROAM/roam_gallery_03.webp',
+                '/images/ROAM/roam_gallery_07.webp',
+                '/images/ROAM/Artboard 2.webp',
+                '/images/ROAM/Artboard 4.webp'
             ],
             programs: ['photoshop', 'unity', 'blender']
         },
@@ -204,7 +223,7 @@
             thumbnail: '/images/RamenHustle/banner.webp',
             logo: '/images/RamenHustle/title-text.webp',
             summary: 'A fast-paced ramen-serving game with a dark twist.',
-            description: 'Character design and animation in a 2.5D visual style.',
+            description: 'Play as John Hustler, serving ramen to pay off your debt. Set in a hand-drawn 2.5D animal world, the game pairs a friendly visual style with darker undertones. I created the character designs and animations.',
             photos: [
                 '/images/RamenHustle/concept_capybara.webp',
                 '/images/RamenHustle/fox_concept.webp',
@@ -284,21 +303,31 @@
 
     let currentLightboxPhotos = [];
     let currentLightboxIndex = 0;
+    let lightboxIsAnimating = false;
+    let lightboxAnimationTimeout;
 
     function openLightbox(photos, startIndex) {
+        clearTimeout(lightboxAnimationTimeout);
         currentLightboxPhotos = photos;
         currentLightboxIndex = startIndex;
+        lightboxIsAnimating = false;
+        lightboxImg.classList.remove('project-lightbox__img--fade-out');
         lightboxImg.src = photos[startIndex];
         projectLightbox.classList.add('open');
         projectLightbox.setAttribute('aria-hidden', 'false');
     }
 
     function closeLightbox() {
+        clearTimeout(lightboxAnimationTimeout);
+        lightboxIsAnimating = false;
+        lightboxImg.classList.remove('project-lightbox__img--fade-out');
         projectLightbox.classList.remove('open');
         projectLightbox.setAttribute('aria-hidden', 'true');
     }
 
     function showLightboxPhoto(index) {
+        if (lightboxIsAnimating || currentLightboxPhotos.length === 0) return;
+
         if (index < 0) {
             currentLightboxIndex = currentLightboxPhotos.length - 1;
         } else if (index >= currentLightboxPhotos.length) {
@@ -306,7 +335,16 @@
         } else {
             currentLightboxIndex = index;
         }
-        lightboxImg.src = currentLightboxPhotos[currentLightboxIndex];
+
+        lightboxIsAnimating = true;
+        lightboxImg.classList.add('project-lightbox__img--fade-out');
+        lightboxAnimationTimeout = setTimeout(() => {
+            lightboxImg.src = currentLightboxPhotos[currentLightboxIndex];
+            lightboxImg.classList.remove('project-lightbox__img--fade-out');
+            lightboxAnimationTimeout = setTimeout(() => {
+                lightboxIsAnimating = false;
+            }, 300);
+        }, 150);
     }
 
     lightboxClose.addEventListener('click', closeLightbox);
