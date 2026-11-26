@@ -416,6 +416,23 @@ button.hyperlink:active {
     text-align: center;
 }
 
+.picture-grid {
+    --grid-columns: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: 1rem;
+
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.picture-grid img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
 .artwork-gallery-wrapper {
     width: 100%;
     max-width: none;
@@ -424,6 +441,17 @@ button.hyperlink:active {
 
 .project-section {
     padding: 5rem 0;
+}
+
+.colored-section {
+    width: 100%;
+    padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem);
+    background-color: var(--section-background, var(--blue));
+}
+
+.colored-section .wrapper {
+    max-width: 1200px;
+    width: 100%;
 }
 
 .project-section h2 {
